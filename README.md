@@ -192,7 +192,9 @@ The application was tested using:
 ## Author
 
 **Jahid**
+
 LinkedIn: https://www.linkedin.com/in/jahid-khan-p
+
 GitHub: https://github.com/JGitSlice
 
 ---
