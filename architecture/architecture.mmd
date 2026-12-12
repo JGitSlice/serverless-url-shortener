@@ -1,0 +1,11 @@
+flowchart TD
+    A[User / Client] --> B[Amazon API Gateway<br/>HTTP API]
+
+    B -->|POST /shorten| C[Create URL Lambda<br/>Java 17]
+    B -->|GET /shortCode| D[Redirect URL Lambda<br/>Java 17]
+
+    C --> E[(Amazon DynamoDB<br/>url-shortener)]
+    D --> E
+
+    C --> F[Short URL Response]
+    D --> G[HTTP 302 Redirect]
