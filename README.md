@@ -11,7 +11,14 @@ A serverless URL shortening application built using **Java 17 and AWS services**
 - **AWS IAM:** Provides secure, least-privilege access to DynamoDB.
 - **Amazon CloudWatch:** Supports Lambda execution logging.
 
-*Add your AWS architecture diagram here.*
+```mermaid
+flowchart TD
+    A[User / Client] --> B[Amazon API Gateway]
+    B -->|POST /shorten| C[Create URL Lambda]
+    B -->|GET /shortCode| D[Redirect URL Lambda]
+    C --> E[(Amazon DynamoDB)]
+    D --> E
+```
 
 ## Features
 
