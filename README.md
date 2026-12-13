@@ -25,7 +25,10 @@ A serverless URL shortening application built using **Java 17 and AWS services**
 - Handle invalid URLs and non-existent short codes.
 - Protect short-code generation against collisions using conditional writes.
 - Use IAM least-privilege permissions.
-
+- Automatically expire short URLs after 60 minutes.
+- Return HTTP 410 (Gone) when a short URL has expired.
+- DynamoDB TTL automatically removes expired URL records asynchronously.
+  
 ## Technology Stack
 
 | Technology | Purpose |
@@ -89,6 +92,7 @@ The response includes a `Location` header containing the original URL.
 |---|---|
 | 400 | Invalid URL |
 | 404 | Short code not found |
+| 410 | Short URL has expired |
 | 500 | Internal server error |
 
 ## DynamoDB Data Structure
@@ -100,6 +104,7 @@ The response includes a `Location` header containing the original URL.
 | shortCode | String (Partition Key) | Unique short identifier |
 | originalUrl | String | Original long URL |
 | clicks | Number | Number of redirects |
+| expiresAt | Number | Unix epoch timestamp (seconds) when the short URL expires |
 
 ## Project Structure
 
@@ -183,7 +188,6 @@ The application was tested using:
 
 ## Future Improvements
 
-- Verified automatic URL expiration using DynamoDB TTL.
 - Custom aliases for short URLs.
 - URL analytics and usage statistics.
 - Rate limiting and abuse prevention.
