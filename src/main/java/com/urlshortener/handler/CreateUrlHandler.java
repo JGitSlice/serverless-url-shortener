@@ -84,7 +84,7 @@ public class CreateUrlHandler implements RequestHandler<Map<String, Object>, Map
                         AttributeValue.builder().n("0").build());
                 
                 long expiresAt = Instant.now()
-                        .plus(30, ChronoUnit.DAYS)
+                        .plus(60, ChronoUnit.MINUTES)
                         .getEpochSecond();
 
                 item.put("expiresAt",
@@ -97,6 +97,7 @@ public class CreateUrlHandler implements RequestHandler<Map<String, Object>, Map
                         .item(item)
                         .conditionExpression("attribute_not_exists(shortCode)")
                         .build();
+
 
                 try {
                     dynamoDb.putItem(putRequest);
@@ -113,23 +114,7 @@ public class CreateUrlHandler implements RequestHandler<Map<String, Object>, Map
             }
 
 
-            Map<String, AttributeValue> item = new HashMap<>();
-
-            item.put("shortCode",
-                    AttributeValue.builder().s(shortCode).build());
-
-            item.put("originalUrl",
-                    AttributeValue.builder().s(originalUrl).build());
-
-            item.put("clicks",
-                    AttributeValue.builder().n("0").build());
-
-            PutItemRequest putRequest = PutItemRequest.builder()
-                    .tableName(TABLE_NAME)
-                    .item(item)
-                    .build();
-
-            dynamoDb.putItem(putRequest);
+            
 
             String apiBaseUrl = System.getenv("API_BASE_URL");
 
